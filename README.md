@@ -5,9 +5,9 @@ A market maker quotes a bid and an ask all day. Every fill earns part of the spr
 **Main findings:**
 
 1. **The paper's results replicate for low and moderate risk aversion, but not for high.** My simulator matches the published tables for γ = 0.01 and 0.1 to within about 2–3% on profit, and closely on risk. It does not match γ = 0.5, and I show why: the approximation's quotes become extreme, so the result depends on simulation details.
-2. **The paper's approximation leaves money on the table.** On the paper's own objective (risk-adjusted P&L), it trails the exact solution by 2.7 at γ = 0.1, 15 at γ = 0.5 and 24 at γ = 1. The cause is over-skewing: at γ = 0.1 it shifts both quotes by 0.40 per unit of inventory, where the exact solution shifts them by 0.05.
+2. **The paper's approximation leaves money on the table.** On the mean–variance approximation to certainty equivalent (risk-adjusted P&L), it trails the exact solution by 2.7 at γ = 0.1, 15 at γ = 0.5 and 24 at γ = 1. The cause is over-skewing: at γ = 0.1 it shifts both quotes by 0.40 per unit of inventory, where the exact solution shifts them by 0.05.
 3. **The long-horizon closed-form formula is nearly free.** It matches the exact solution to within simulation error at every risk level tested.
-4. **The simulator reproduces theory.** As the time step shrinks, its risk-adjusted P&L converges to the analytic optimum: 64.26 vs 64.13 at the finest step.
+4. **The simulator reproduces theory.** As the time step shrinks, its simulated CARA certainty equivalent approaches the analytic certainty equivalent: 64.26 vs 64.13 at the finest step.
 5. **The edge is fragile to informed order flow, and robust to modest estimation error.** Adverse selection erodes most of it. Mis-estimating volatility by 2× costs little, and a few thousand observed quotes are enough to calibrate the fill model.
 
 All numbers come from `scripts/run_all.py`. Full tables are in [`reports/RESULTS.md`](reports/RESULTS.md), with CSVs in [`results/`](results/).
@@ -150,7 +150,7 @@ tests/              22 tests
 - The exact solution is symmetric at zero inventory, reduces to the base depth at the horizon, respects its inventory bounds, and converges to the closed-form solution far from the horizon.
 - Simulated fill rates and zero-volatility P&L match analytic values.
 - Inventory accounting is consistent.
-- The simulated risk-adjusted P&L of the exact strategy matches its analytic value.
+- The simulated CARA certainty equivalent of the bounded-inventory exact strategy approaches its analytic value.
 - Maximum likelihood recovers the true parameters, with standard errors shrinking like 1/√n.
 
 ## References
